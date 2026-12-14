@@ -116,3 +116,5 @@ def eliminar_comentario():
     """Solicita el ID de un comentario y lo elimina."""
     id_comentario = _solicitar_id_comentario()
     delete_comment(id_comentario)
+
+

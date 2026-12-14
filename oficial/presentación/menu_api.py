@@ -15,6 +15,34 @@ from presentación.presentacion_comments import (
     actualizar_comentario,
     eliminar_comentario
 )
+from presentación.presentacion_albums import (
+    obtener_albums,
+    obtener_album_por_id,
+    crear_album,
+    actualizar_album,
+    eliminar_album
+)
+from presentación.presentacion_todos import (
+    obtener_todos,
+    obtener_todo_por_id,
+    crear_todo,
+    actualizar_todo,
+    eliminar_todo
+)
+from presentación.presentacion_photos import (
+    obtener_fotos,
+    obtener_foto_por_id,
+    crear_foto,
+    actualizar_foto,
+    eliminar_foto
+)
+from presentación.presentacion_users import (
+    obtener_usuarios,
+    obtener_usuario_por_id,
+    crear_usuario,
+    actualizar_usuario,
+    eliminar_usuario
+)
 
 
 def _ejecutar_submenu(titulo, acciones):
@@ -56,6 +84,50 @@ def menu_comments():
     })
 
 
+def menu_albums():
+    """Solicita y ejecuta una operación GET o CRUD para el grupo albums."""
+    _ejecutar_submenu("albums", {
+        "1": ("GET (todos)", obtener_albums),
+        "2": ("GET por ID", obtener_album_por_id),
+        "3": ("POST", crear_album),
+        "4": ("PUT", actualizar_album),
+        "5": ("DELETE", eliminar_album),
+    })
+
+
+def menu_todos():
+    """Solicita y ejecuta una operación GET o CRUD para el grupo todos."""
+    _ejecutar_submenu("todos", {
+        "1": ("GET (todos)", obtener_todos),
+        "2": ("GET por ID", obtener_todo_por_id),
+        "3": ("POST", crear_todo),
+        "4": ("PUT", actualizar_todo),
+        "5": ("DELETE", eliminar_todo),
+    })
+
+
+def menu_photos():
+    """Solicita y ejecuta una operación GET o CRUD para el grupo photos."""
+    _ejecutar_submenu("photos", {
+        "1": ("GET (todas)", obtener_fotos),
+        "2": ("GET por ID", obtener_foto_por_id),
+        "3": ("POST", crear_foto),
+        "4": ("PUT", actualizar_foto),
+        "5": ("DELETE", eliminar_foto),
+    })
+
+
+def menu_users():
+    """Solicita y ejecuta una operación GET o CRUD para el grupo users."""
+    _ejecutar_submenu("users", {
+        "1": ("GET (todos)", obtener_usuarios),
+        "2": ("GET por ID", obtener_usuario_por_id),
+        "3": ("POST", crear_usuario),
+        "4": ("PUT", actualizar_usuario),
+        "5": ("DELETE", eliminar_usuario),
+    })
+
+
 def menu_principal():
     """Solicita y devuelve un grupo de datos de JSONPlaceholder."""
     while True:
@@ -72,6 +144,18 @@ def menu_principal():
                 continue
             elif grupo == "comments":
                 menu_comments()
+                continue
+            elif grupo == "albums":
+                menu_albums()
+                continue
+            elif grupo == "todos":
+                menu_todos()
+                continue
+            elif grupo == "photos":
+                menu_photos()
+                continue
+            elif grupo == "users":
+                menu_users()
                 continue
             else:
                 print(
